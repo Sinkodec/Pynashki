@@ -7,7 +7,7 @@ namespace Pynashki
        {"1", "2", "3", "4"},
        {"5", "6", "7", "8"},
        {"9", "10", "11", "12"},
-       {"13", "14", "15", ""}
+       {"13", "15", "14", ""}
        };
         int EmptyCell = 15;
         public Pyatnshki()
@@ -43,11 +43,63 @@ namespace Pynashki
 
             // Обновляем индекс пустой ячейки
             EmptyCell = row * 4 + col;
+            if (CheckWin())
+            {
+                MessageBox.Show("Поздравляем! Ты собрал пятнашки!");
+            }
+        }
+        private bool CheckWin()
+        {
+            for (int row = 0; row < 4; row++)
+            {
+                for (int col = 0; col < 4; col++)
+                {
+                    // Последняя клетка должна быть пустой
+                    if (row == 3 && col == 3)
+                    {
+                        if (GameField[row, col] != "")
+                            return false;
+                    }
+                    else
+                    {
+                        int expected = row * 4 + col + 1;
+
+                        if (GameField[row, col] != expected.ToString())
+                            return false;
+                    }
+                }
+            }
+
+            return true;
         }
 
         private void Pyatnshki_Load(object sender, EventArgs e)
         {
-            
+            string[] tiles = {
+           "1", "2", "3", "4",
+           "5", "6", "7", "8",
+           "9", "10", "11", "12",
+           "13", "15", "14", ""
+           };
+            Random random = new Random();
+            for (int i = 0; i<1000; i++)
+            {
+                int a = random.Next(16);
+                int b = random.Next(16);
+                string temp1 = tiles[a];
+                tiles[a] = tiles[b];
+                tiles[b] = temp1;
+            }
+            for (int i = 0; i < 16; i++)
+            {
+                int newwrow = i / 4;
+                int newcol = i % 4;
+                GameField[newwrow, newcol] = tiles[i];
+                if (tiles[i] == "")
+                {
+                    EmptyCell = i;
+                }
+            }
             for (int row = 0; row < 4; row++)
             {
                 dataGridViewPyatnshki.Rows.Add(GameField[row, 0], GameField[row, 1], GameField[row, 2], GameField[row,3]);

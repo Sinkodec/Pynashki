@@ -28,6 +28,7 @@
         /// </summary>
         private void InitializeComponent()
         {
+            DataGridViewCellStyle dataGridViewCellStyle1 = new DataGridViewCellStyle();
             dataGridViewPyatnshki = new DataGridView();
             Column1 = new DataGridViewTextBoxColumn();
             Column2 = new DataGridViewTextBoxColumn();
@@ -40,17 +41,27 @@
             // 
             dataGridViewPyatnshki.AllowUserToResizeColumns = false;
             dataGridViewPyatnshki.AllowUserToResizeRows = false;
+            dataGridViewPyatnshki.Anchor = AnchorStyles.None;
+            dataGridViewPyatnshki.BackgroundColor = Color.FromArgb(0, 0, 64);
             dataGridViewPyatnshki.ColumnHeadersHeight = 29;
             dataGridViewPyatnshki.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
             dataGridViewPyatnshki.ColumnHeadersVisible = false;
             dataGridViewPyatnshki.Columns.AddRange(new DataGridViewColumn[] { Column1, Column2, Column3, Column4 });
-            dataGridViewPyatnshki.Dock = DockStyle.Fill;
+            dataGridViewCellStyle1.Alignment = DataGridViewContentAlignment.MiddleCenter;
+            dataGridViewCellStyle1.BackColor = SystemColors.WindowFrame;
+            dataGridViewCellStyle1.Font = new Font("Segoe UI", 18F, FontStyle.Bold, GraphicsUnit.Point, 204);
+            dataGridViewCellStyle1.ForeColor = Color.Cyan;
+            dataGridViewCellStyle1.SelectionBackColor = Color.Purple;
+            dataGridViewCellStyle1.SelectionForeColor = SystemColors.HighlightText;
+            dataGridViewCellStyle1.WrapMode = DataGridViewTriState.False;
+            dataGridViewPyatnshki.DefaultCellStyle = dataGridViewCellStyle1;
             dataGridViewPyatnshki.Location = new Point(0, 0);
             dataGridViewPyatnshki.Name = "dataGridViewPyatnshki";
             dataGridViewPyatnshki.ReadOnly = true;
             dataGridViewPyatnshki.RowHeadersVisible = false;
             dataGridViewPyatnshki.RowHeadersWidth = 51;
             dataGridViewPyatnshki.RowHeadersWidthSizeMode = DataGridViewRowHeadersWidthSizeMode.DisableResizing;
+            dataGridViewPyatnshki.RowTemplate.Height = 70;
             dataGridViewPyatnshki.Size = new Size(800, 450);
             dataGridViewPyatnshki.TabIndex = 0;
             dataGridViewPyatnshki.CellContentClick += dataGridViewPyatnshki_CellContentClick;
@@ -61,7 +72,7 @@
             Column1.MinimumWidth = 6;
             Column1.Name = "Column1";
             Column1.ReadOnly = true;
-            Column1.Width = 125;
+            Column1.Width = 70;
             // 
             // Column2
             // 
@@ -69,7 +80,7 @@
             Column2.MinimumWidth = 6;
             Column2.Name = "Column2";
             Column2.ReadOnly = true;
-            Column2.Width = 125;
+            Column2.Width = 70;
             // 
             // Column3
             // 
@@ -77,7 +88,7 @@
             Column3.MinimumWidth = 6;
             Column3.Name = "Column3";
             Column3.ReadOnly = true;
-            Column3.Width = 125;
+            Column3.Width = 70;
             // 
             // Column4
             // 
@@ -85,7 +96,7 @@
             Column4.MinimumWidth = 6;
             Column4.Name = "Column4";
             Column4.ReadOnly = true;
-            Column4.Width = 125;
+            Column4.Width = 70;
             // 
             // Pyatnshki
             // 
