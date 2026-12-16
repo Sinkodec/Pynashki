@@ -1,0 +1,59 @@
+namespace Pynashki
+{
+    public partial class Pyatnshki : Form
+    {
+        
+       string[,] GameField = {
+       {"1", "2", "3", "4"},
+       {"5", "6", "7", "8"},
+       {"9", "10", "11", "12"},
+       {"13", "14", "15", ""}
+       };
+        int EmptyCell = 15;
+        public Pyatnshki()
+        {
+            InitializeComponent();
+        }
+
+        private void dataGridViewPyatnshki_CellContentClick(object sender, DataGridViewCellEventArgs e)
+        {
+            if (e.RowIndex < 0 || e.ColumnIndex < 0) return;
+
+            int row = e.RowIndex;
+            int col = e.ColumnIndex;
+
+            // Позиция пустой ячейки
+            int emptyRow = EmptyCell / 4; // по строке
+            int emptyCol = EmptyCell % 4; // по столбцу
+
+            // Проверка соседности (разница по одной оси = 1, по другой = 0)
+            int dr = Math.Abs(row - emptyRow);
+            int dc = Math.Abs(col - emptyCol);
+
+            if ((dr + dc) != 1) return; // не соседняя — игнорируем
+
+          
+            string temp = GameField[row, col];
+            GameField[row, col] = GameField[emptyRow, emptyCol];
+            GameField[emptyRow, emptyCol] = temp;
+
+            
+            dataGridViewPyatnshki.Rows[row].Cells[col].Value = GameField[row, col];
+            dataGridViewPyatnshki.Rows[emptyRow].Cells[emptyCol].Value = GameField[emptyRow, emptyCol];
+
+            // Обновляем индекс пустой ячейки
+            EmptyCell = row * 4 + col;
+        }
+
+        private void Pyatnshki_Load(object sender, EventArgs e)
+        {
+            
+            for (int row = 0; row < 4; row++)
+            {
+                dataGridViewPyatnshki.Rows.Add(GameField[row, 0], GameField[row, 1], GameField[row, 2], GameField[row,3]);
+
+            }
+            dataGridViewPyatnshki.AllowUserToAddRows = false;
+        }
+    }
+}
