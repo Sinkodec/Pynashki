@@ -104,6 +104,8 @@
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(800, 450);
             Controls.Add(dataGridViewPyatnshki);
+            FormBorderStyle = FormBorderStyle.FixedSingle;
+            MaximizeBox = false;
             Name = "Pyatnshki";
             Text = "Pyatnashki";
             Load += Pyatnshki_Load;
