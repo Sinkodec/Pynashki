@@ -7,7 +7,7 @@ namespace Pynashki
        {"1", "2", "3", "4"},
        {"5", "6", "7", "8"},
        {"9", "10", "11", "12"},
-       {"13", "15", "14", ""}
+       {"13", "14", "15", ""}
        };
         int EmptyCell = 15;
         public Pyatnshki()
@@ -72,7 +72,29 @@ namespace Pynashki
 
             return true;
         }
+        private bool IsSolvable(string[] tiles)
+        {
+            int inversions = 0;
 
+            for (int i = 0; i < 16; i++)
+            {
+                if (tiles[i] == "") continue;
+
+                for (int j = i + 1; j < 16; j++)
+                {
+                    if (tiles[j] == "") continue;
+
+                    if (int.Parse(tiles[i]) > int.Parse(tiles[j]))
+                    {
+                        inversions++;
+                    }
+                }
+            }
+
+            int emptyRowFromBottom = 4 - Array.IndexOf(tiles, "") / 4;
+
+            return (inversions + emptyRowFromBottom) % 2 == 1;
+        }
         private void Pyatnshki_Load(object sender, EventArgs e)
         {
             string[] tiles = {
@@ -98,6 +120,18 @@ namespace Pynashki
                 if (tiles[i] == "")
                 {
                     EmptyCell = i;
+                }
+            }
+            while (!IsSolvable(tiles))
+            {
+                for (int i = 0; i < 1000; i++)
+                {
+                    int a = random.Next(16);
+                    int b = random.Next(16);
+
+                    string temp1 = tiles[a];
+                    tiles[a] = tiles[b];
+                    tiles[b] = temp1;
                 }
             }
             for (int row = 0; row < 4; row++)
